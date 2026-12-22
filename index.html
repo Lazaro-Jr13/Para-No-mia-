@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre o amor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="fechado">
+<div id="bg"></div><div id="petalas"></div>
+<button id="abrir"><b>Para ti, Noémia</b><span>♥</span>Toca para abrir</button>
+<main>
+<header>
+<img class="retrato" src="foto.jpg" alt="Noémia a sorrir, com um ramo de rosas">
+<h1>Sobre o amor</h1>
+<p>De Noémia Manjate</p>
+<a class="seta" href="#texto" aria-label="Ler o texto">⌄</a>
+</header>
+<article id="texto">
+<section>
+<p>Antes de me beijares, aproxima-te com a verdade e aprende a ler até os silêncios do meu coração.</p>
+<p>Não quero apenas o toque!</p>
+<p>Quero a intenção que o antecede!</p>
+<p>O cuidado que sustenta!</p>
+<p>e o respeito que o prolonga.</p>
+</section>
+<section>
+<p>Antes de me chamares para a intimidade...caminha comigo, conheça os meus medos, entenda as minhas cicatrizes e honra as energias que carrego.</p>
+<p>Porque quando dois corpos se encontram, não são só corpos!..</p>
+<p>São histórias, marcas, luz e peso que se cruzam.</p>
+</section>
+<section>
+<p>Antes de falares bonito, age com coerência.</p>
+<p>Mostra na rotina, nos detalhes, na forma como permaneces, que as tuas palavras não são vento.</p>
+<p>Que saibas ficar, que saibas cuidar, que saibas escolher, mesmo quando não for fácil.</p>
+</section>
+<section>
+<p>Antes de criares espectativas, revela o teu carácter, nas pequenas coisas:</p>
+<p>-Na forma como tratas quem nada pode oferecer!</p>
+<p>-Na forma como lidas com o silêncio!</p>
+<p>-Na forma como assumes os erros e sustentas as verdades.</p>
+</section>
+<section>
+<p>Antes de dizeres quem és viva de tal maneira que não precise perguntar.</p>
+<p>Que a tua presença seja resposta!</p>
+<p>Que o teu comportamento seja a prova!</p>
+<p>Que o teu olhar não contradiga o que a tua boca diz.</p>
+</section>
+<section>
+<p>Não me procures apenas quando for leve.</p>
+<p>Fica também quando for profundo...</p>
+<p>Fica quando for intenso...</p>
+<p>Fica quando exigir maturidade.</p>
+<p>Amor não é fuga é permanência consciente.</p>
+</section>
+<section>
+<p>Porque no fim, não é sobre o beijo que começa!</p>
+<p>Nem sobre palavras que encantam por um momento.</p>
+<p>É sobre o carácter que sustenta.</p>
+<p>Lealdade que permanece.</p>
+<p>Verdade que não se negocia.</p>
+<p>Se vieres, vem inteiro.</p>
+<p>Se ficares, fica de verdade.</p>
+<p>Porque se for para amar, que seja vivido, demonstrando e honrado no verdadeiro sentido da palavra.</p>
+</section>
+</article>
+<div class="fim"><strong>Noémia Manjate</strong><p><em>O que não digo, escrevo.</em></p></div>
+</main>
+<script>
+const p=document.getElementById('petalas');
+for(let i=0;i<20;i++){const e=document.createElement('i'),t=8+Math.random()*12;
+e.style.cssText=`left:${Math.random()*100}%;width:${t}px;height:${t}px;animation-duration:${10+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;p.appendChild(e)}
+
+const musica=new Audio('musica.mp3');musica.loop=true;
+let ctx,n=0;
+const acordes=[[261.6,329.6,392,523.3],[220,261.6,329.6,440],[174.6,220,261.6,349.2],[196,246.9,293.7,392]];
+function melodia(){acordes[n++%4].forEach((f,i)=>{const t=ctx.currentTime+i*.45,o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.15);g.gain.exponentialRampToValueAtTime(.001,t+3.5);
+o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+3.6)})}
+
+const capa=document.getElementById('abrir');
+capa.onclick=()=>{capa.onclick=null;capa.classList.add('aberto');document.body.classList.remove('fechado');
+musica.play().catch(()=>{ctx=new(window.AudioContext||window.webkitAudioContext)();melodia();setInterval(melodia,3600)})};
+
+if('IntersectionObserver' in window){const obs=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('visivel')),{threshold:.1});
+document.querySelectorAll('article section,.fim').forEach(x=>{x.classList.add('ver');obs.observe(x)})}
+</script>
+</body>
+</html>
