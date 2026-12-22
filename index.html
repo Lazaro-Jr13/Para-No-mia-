@@ -7,6 +7,40 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap">
 <link rel="stylesheet" href="style.css">
   <meta name="google-site-verification" content="lxojK_uDSFp10uZTEmTOgrh80DhvnUfs86QSbu8yl74" />
+
+<style>
+.music-player {
+  max-width: 620px;
+  margin: 38px auto;
+  padding: 24px 18px;
+  text-align: center;
+}
+.music-player h2 {
+  margin: 0 0 8px;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  font-weight: 400;
+}
+.music-player > p { margin: 8px 0 16px; }
+.video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.music-player .music-note {
+  margin-top: 13px;
+  font-style: italic;
+}
+</style>
 </head>
 <body class="fechado">
 <div id="bg"></div><div id="petalas"></div>
@@ -66,6 +100,23 @@
 <p>Porque se for para amar, que seja vivido, demonstrando e honrado no verdadeiro sentido da palavra.</p>
 </section>
 </article>
+
+<section class="music-player" id="musica" aria-label="Música para Noémia">
+  <h2>Uma música para ti ♥</h2>
+  <p>Sign of the Times — Harry Styles</p>
+  <div class="video-wrap">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/qN4ooNx77u0"
+      title="Sign of the Times — Harry Styles"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <p class="music-note">Carrega em reproduzir para ouvir. ♥</p>
+</section>
+
 <div class="fim"><strong>De Noémia Manjate</strong><p><em>O que não digo, escrevo.</em></p></div>
 </main>
 <script>
@@ -73,16 +124,12 @@ const p=document.getElementById('petalas');
 for(let i=0;i<20;i++){const e=document.createElement('i'),t=8+Math.random()*12;
 e.style.cssText=`left:${Math.random()*100}%;width:${t}px;height:${t}px;animation-duration:${10+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;p.appendChild(e)}
 
-const musica=new Audio('musica.mp3');musica.loop=true;
-let ctx,n=0;
-const acordes=[[261.6,329.6,392,523.3],[220,261.6,329.6,440],[174.6,220,261.6,349.2],[196,246.9,293.7,392]];
-function melodia(){acordes[n++%4].forEach((f,i)=>{const t=ctx.currentTime+i*.45,o=ctx.createOscillator(),g=ctx.createGain();
-o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.15);g.gain.exponentialRampToValueAtTime(.001,t+3.5);
-o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+3.6)})}
-
 const capa=document.getElementById('abrir');
-capa.onclick=()=>{capa.onclick=null;capa.classList.add('aberto');document.body.classList.remove('fechado');
-musica.play().catch(()=>{ctx=new(window.AudioContext||window.webkitAudioContext)();melodia();setInterval(melodia,3600)})};
+capa.onclick=()=>{
+  capa.onclick=null;
+  capa.classList.add('aberto');
+  document.body.classList.remove('fechado');
+};
 
 if('IntersectionObserver' in window){const obs=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('visivel')),{threshold:.1});
 document.querySelectorAll('article section,.fim').forEach(x=>{x.classList.add('ver');obs.observe(x)})}
